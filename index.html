@@ -77,7 +77,6 @@
       background-repeat: repeat;
     }
 
-    /* Contenedor calibrado según la captura image_4464cd.jpg */
     .landing-board {
       position: relative;
       width: min(94vw, calc(94dvh * 0.74));
@@ -101,21 +100,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    /* Debajo del logo ya pintado en la pizarra y por encima de los cuadros */
-    .zone-hero {
-      position: absolute;
-      top: 33.4%;
-      left: 13%;
-      right: 13%;
-      height: 11.8%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 2%;
     }
 
     .zone-box-left {
@@ -144,7 +128,6 @@
       text-align: left;
     }
 
-    /* Caja de reglas fija en su posición original */
     .zone-bottom-wood {
       position: absolute;
       top: 58%;
@@ -158,7 +141,6 @@
       text-align: left;
     }
 
-    /* Botón independiente: ajusta solo este "top" si quieres subirlo o bajarlo más */
     .zone-start-btn {
       position: absolute;
       top: 85%;
@@ -169,7 +151,6 @@
       justify-content: center;
     }
 
-    /* Marcadores HUD estilo madera/pizarra y neón */
     .hud-card {
       background: linear-gradient(160deg, rgba(33, 25, 22, 0.92) 0%, rgba(16, 13, 12, 0.94) 100%);
       backdrop-filter: blur(8px);
@@ -257,17 +238,24 @@
       color: #061316;
       border: 1.5px solid rgba(155, 246, 255, 0.75);
       box-shadow: 0 0 22px rgba(41, 210, 230, 0.48), 0 4px 0 #0B525C;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, opacity 0.2s ease;
     }
 
-    .btn-noriko:hover {
+    .btn-noriko:not(:disabled):hover {
       filter: brightness(1.08);
       box-shadow: 0 0 30px rgba(41, 210, 230, 0.72), 0 4px 0 #0B525C;
     }
 
-    .btn-noriko:active {
+    .btn-noriko:not(:disabled):active {
       transform: translateY(2px);
       box-shadow: 0 0 14px rgba(41, 210, 230, 0.4), 0 1px 0 #0B525C;
+    }
+
+    .btn-noriko:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      filter: grayscale(35%) brightness(0.82);
+      box-shadow: 0 2px 0 #0B525C;
     }
 
     @keyframes pulseGlow {
@@ -359,10 +347,9 @@
       </div>
     </div>
 
-    <!-- Pantalla de Inicio calibrada según image_4464cd.jpg -->
+    <!-- Pantalla de Inicio -->
     <div id="start-screen" class="fixed inset-0 z-30 flex items-center justify-center p-2">
       <div class="landing-board">
-        <!-- 1. Cápsula superior neón turquesa -->
         <div class="zone-top-pill">
           <div class="inline-flex items-center gap-1.5 text-[#6CF2FF] text-[clamp(8.5px,2.35cqw,12px)] font-display font-bold tracking-wider uppercase whitespace-nowrap">
             <span>Pizarra &amp; Nogal</span>
@@ -371,21 +358,18 @@
           </div>
         </div>
 
-        <!-- 3. Recuadro dorado izquierdo: Pase Degustación -->
         <div class="zone-box-left stat-box-gold">
           <div class="text-[clamp(7.6px,3.1cqw,10.5px)] uppercase tracking-wider text-amber-300 font-display font-bold leading-none truncate">Pase Degustación</div>
           <div id="start-goal" class="font-display text-[clamp(12px,4.55cqw,18.5px)] font-bold text-white leading-tight mt-0.5 truncate">100.000 pts</div>
           <div class="text-[clamp(7.4px,5cqw,10px)] text-amber-200/85 leading-none mt-0.5 truncate">1 vida / 10 caídos</div>
         </div>
 
-        <!-- 4. Recuadro turquesa derecho: Mejor Récord -->
         <div class="zone-box-right stat-box-cyan">
           <div class="text-[clamp(7.6px,3.1cqw,10.5px)] uppercase tracking-wider text-[#39D5E6] font-display font-bold leading-none truncate">Mejor Récord</div>
           <div id="start-highscore" class="font-display text-[clamp(12px,4.55cqw,18.5px)] font-bold text-[#39D5E6] leading-tight mt-0.5 truncate">0 pts</div>
           <div id="start-badge" class="text-[clamp(7.4px,5cqw,10px)] text-amber-300/90 font-medium leading-none mt-0.5 truncate">Aún sin pase ganado</div>
         </div>
 
-        <!-- 5. Panel inferior de madera: SOLO las reglas en su posición original -->
         <div class="zone-bottom-wood wood-rules-box">
           <div class="space-y-0.5 text-[clamp(9.2px,3.6cqw,12.8px)] text-amber-50/95 leading-[1.26]">
             <div class="flex items-start gap-1.5">
@@ -403,10 +387,9 @@
           </div>
         </div>
 
-        <!-- 6. Botón Empezar a Cortar independiente -->
         <div class="zone-start-btn">
-          <button id="btn-start" type="button" class="btn-noriko w-full py-[1.6%] rounded-lg font-display font-bold text-[clamp(11px,3.2cqw,15.5px)] tracking-wider uppercase animate-pulse-glow">
-            Empezar a Cortar
+          <button id="btn-start" type="button" disabled class="btn-noriko w-full py-[1.6%] rounded-lg font-display font-bold text-[clamp(11px,3.2cqw,15.5px)] tracking-wider uppercase">
+            SHIKOMI...
           </button>
         </div>
       </div>
@@ -523,12 +506,35 @@
       return LEVEL_ELECTRIC_PALETTES[(Math.max(1, lvl) - 1) % LEVEL_ELECTRIC_PALETTES.length];
     }
 
-    const bgImage = new Image();
-    bgImage.src = 'fondobkg.png';
-    const bgState = { ready: false, grainPattern: null };
-    bgImage.onload = () => {
-      bgState.ready = true;
+    const assetReadiness = {
+      imagesDone: false,
+      audioDone: false,
+      unlockedStart: false,
     };
+
+    const btnStartEl = document.getElementById('btn-start');
+
+    function setStartButtonLoading() {
+      if (assetReadiness.unlockedStart || !btnStartEl) return;
+      btnStartEl.disabled = true;
+      btnStartEl.classList.remove('animate-pulse-glow');
+      btnStartEl.textContent = 'SHIKOMI...';
+    }
+
+    function checkAllAssetsReady(force = false) {
+      if (assetReadiness.unlockedStart || !btnStartEl) return;
+      if (force || (assetReadiness.imagesDone && assetReadiness.audioDone)) {
+        assetReadiness.unlockedStart = true;
+        btnStartEl.disabled = false;
+        btnStartEl.textContent = 'Empezar a Cortar';
+        btnStartEl.classList.add('animate-pulse-glow');
+      }
+    }
+
+    setStartButtonLoading();
+
+    const bgImage = new Image();
+    const bgState = { ready: false, grainPattern: null };
 
     function createStoneGrainPattern(targetCtx) {
       const tile = document.createElement('canvas');
@@ -674,113 +680,96 @@
     }
 
     const monkImage = new Image();
-    monkImage.src = 'monje.png';
     const monkState = { ready: false, clean: null };
-    monkImage.onload = () => {
-      monkState.clean = extractCleanSprite(monkImage);
-      monkState.ready = true;
-    };
 
     const flamesImage = new Image();
-    flamesImage.src = 'llamas.png';
     const flamesState = { ready: false, clean: null };
-    flamesImage.onload = () => {
-      flamesState.clean = extractCleanSprite(flamesImage);
-      flamesState.ready = true;
-    };
 
     const logoImage = new Image();
-    logoImage.src = 'logo-noriko.png';
     const logoState = { ready: false, clean: null };
-    logoImage.onload = () => {
-      logoState.clean = extractCleanSprite(logoImage);
-      logoState.ready = true;
-      const hudLogoImg = document.getElementById('hud-logo-img');
-      if (hudLogoImg) hudLogoImg.classList.remove('hidden');
-      const hudSvg = document.getElementById('hud-logo-svg');
-      if (hudSvg) hudSvg.classList.add('hidden');
-    };
 
     const INGREDIENT_TYPES = [
-      {
-        id: 'rice',
-        name: 'Arroz Shari',
-        src: 'arroz.png',
-        points: 50,
-        radius: 37,
-        kind: 'normal'
-      },
-      {
-        id: 'avocado',
-        name: 'Aguacate',
-        src: 'aguacate.png',
-        points: 100,
-        radius: 38,
-        kind: 'normal'
-      },
-      {
-        id: 'nori',
-        name: 'Alga Nori',
-        src: 'nori.png',
-        points: 150,
-        radius: 45,
-        kind: 'normal'
-      },
-      {
-        id: 'salmon',
-        name: 'Salmón',
-        src: 'salmon.png',
-        points: 200,
-        radius: 46,
-        kind: 'normal'
-      },
-      {
-        id: 'shrimp',
-        name: 'Camarón',
-        src: 'camaron.png',
-        points: 250,
-        radius: 45,
-        kind: 'normal'
-      },
-      {
-        id: 'surimi',
-        name: 'Surimi',
-        src: 'surimi.png',
-        points: 300,
-        radius: 44,
-        kind: 'normal'
-      },
-      {
-        id: 'noriko_roll',
-        name: 'Noriko Roll',
-        src: 'noriko-roll.png',
-        points: 500,
-        radius: 47,
-        kind: 'special_roll'
-      },
-      {
-        id: 'wasabi',
-        name: 'Wasabi',
-        src: 'wasabi.png',
-        points: -WASABI_PENALTY_POINTS,
-        radius: 46,
-        kind: 'obstacle'
-      }
+      { id: 'rice', name: 'Arroz Shari', src: 'arroz.png', points: 50, radius: 37, kind: 'normal' },
+      { id: 'avocado', name: 'Aguacate', src: 'aguacate.png', points: 100, radius: 38, kind: 'normal' },
+      { id: 'nori', name: 'Alga Nori', src: 'nori.png', points: 150, radius: 45, kind: 'normal' },
+      { id: 'salmon', name: 'Salmón', src: 'salmon.png', points: 200, radius: 46, kind: 'normal' },
+      { id: 'shrimp', name: 'Camarón', src: 'camaron.png', points: 250, radius: 45, kind: 'normal' },
+      { id: 'surimi', name: 'Surimi', src: 'surimi.png', points: 300, radius: 44, kind: 'normal' },
+      { id: 'noriko_roll', name: 'Noriko Roll', src: 'noriko-roll.png', points: 500, radius: 47, kind: 'special_roll' },
+      { id: 'wasabi', name: 'Wasabi', src: 'wasabi.png', points: -WASABI_PENALTY_POINTS, radius: 46, kind: 'obstacle' }
     ];
 
     const loadedImages = {};
-    INGREDIENT_TYPES.forEach(item => {
-      const img = new Image();
-      img.src = item.src;
-      loadedImages[item.id] = { img, clean: null, ready: false };
-      img.onload = () => {
-        const sprite = extractCleanSprite(img);
-        if (sprite) {
-          loadedImages[item.id].clean = sprite;
-          loadedImages[item.id].ready = true;
-        }
+
+    function preloadAllImages() {
+      const tasks = [];
+
+      const trackImage = (img, onDone) => {
+        tasks.push(new Promise((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            try { onDone(); } catch (e) {}
+            resolve();
+          };
+          img.onload = finish;
+          img.onerror = finish;
+          if (img.complete && (img.naturalWidth || img.width)) finish();
+        }));
       };
-    });
+
+      trackImage(bgImage, () => {
+        if (bgImage.naturalWidth && bgImage.naturalHeight) bgState.ready = true;
+      });
+      bgImage.src = 'fondobkg.png';
+
+      trackImage(monkImage, () => {
+        if (monkImage.naturalWidth && monkImage.naturalHeight) {
+          monkState.clean = extractCleanSprite(monkImage);
+          monkState.ready = true;
+        }
+      });
+      monkImage.src = 'monje.png';
+
+      trackImage(flamesImage, () => {
+        if (flamesImage.naturalWidth && flamesImage.naturalHeight) {
+          flamesState.clean = extractCleanSprite(flamesImage);
+          flamesState.ready = true;
+        }
+      });
+      flamesImage.src = 'llamas.png';
+
+      trackImage(logoImage, () => {
+        if (logoImage.naturalWidth && logoImage.naturalHeight) {
+          logoState.clean = extractCleanSprite(logoImage);
+          logoState.ready = true;
+          const hudLogoImg = document.getElementById('hud-logo-img');
+          if (hudLogoImg) hudLogoImg.classList.remove('hidden');
+          const hudSvg = document.getElementById('hud-logo-svg');
+          if (hudSvg) hudSvg.classList.add('hidden');
+        }
+      });
+      logoImage.src = 'logo-noriko.png';
+
+      INGREDIENT_TYPES.forEach(item => {
+        const img = new Image();
+        loadedImages[item.id] = { img, clean: null, ready: false };
+        trackImage(img, () => {
+          const sprite = extractCleanSprite(img);
+          if (sprite) {
+            loadedImages[item.id].clean = sprite;
+            loadedImages[item.id].ready = true;
+          }
+        });
+        img.src = item.src;
+      });
+
+      Promise.all(tasks).then(() => {
+        assetReadiness.imagesDone = true;
+        checkAllAssetsReady();
+      });
+    }
 
     function getReadyTypes(kind = null) {
       return INGREDIENT_TYPES.filter(t => {
@@ -807,20 +796,205 @@
       constructor() {
         this.ctx = null;
         this.muted = false;
+        this.katanaBuffer = null;
+        this.katanaSlices = [];
+        this.lastSliceIndex = -1;
+        this.loadingKatana = false;
+        this.rawKatanaArrayBuffer = null;
       }
 
-      unlock() {
+      ensureContext() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) this.ctx = new AudioCtx();
         }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+        return this.ctx;
+      }
+
+      async decodePendingKatanaIfNeeded() {
+        const ctx = this.ensureContext();
+        if (!ctx || this.katanaBuffer || !this.rawKatanaArrayBuffer) return;
+        try {
+          const decoded = await ctx.decodeAudioData(this.rawKatanaArrayBuffer.slice(0));
+          this.katanaBuffer = decoded;
+          this.katanaSlices = this.detectKatanaSlices(decoded);
+        } catch (e) {}
+      }
+
+      async unlock() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          try {
+            await ctx.resume();
+          } catch (e) {}
+        }
+        await this.decodePendingKatanaIfNeeded();
+        if (!this.katanaBuffer && !this.rawKatanaArrayBuffer && !this.loadingKatana) {
+          await this.loadKatanaAudio();
         }
       }
 
+      detectKatanaSlices(buffer) {
+        const ch0 = buffer.getChannelData(0);
+        const sr = buffer.sampleRate;
+        const win = Math.max(1, Math.floor(sr * 0.015));
+        const threshold = 0.015;
+        const minGap = Math.floor(sr * 0.08);
+        const minLen = Math.floor(sr * 0.06);
+        const maxLen = sr * 1.15;
+
+        const segments = [];
+        let active = false;
+        let start = 0;
+        let silenceCount = 0;
+
+        for (let i = 0; i < ch0.length; i += win) {
+          let peak = 0;
+          const endWin = Math.min(ch0.length, i + win);
+          for (let j = i; j < endWin; j++) {
+            const abs = Math.abs(ch0[j]);
+            if (abs > peak) peak = abs;
+          }
+
+          if (peak >= threshold) {
+            if (!active) {
+              active = true;
+              start = Math.max(0, i - Math.floor(sr * 0.012));
+            }
+            silenceCount = 0;
+          } else if (active) {
+            silenceCount += (endWin - i);
+            if (silenceCount >= minGap) {
+              const rawEnd = Math.min(ch0.length, endWin + Math.floor(sr * 0.02));
+              const dur = rawEnd - start;
+              if (dur >= minLen) {
+                const clampedEnd = Math.min(rawEnd, start + Math.floor(maxLen));
+                segments.push({
+                  offset: start / sr,
+                  duration: (clampedEnd - start) / sr
+                });
+              }
+              active = false;
+              silenceCount = 0;
+            }
+          }
+        }
+
+        if (active) {
+          const rawEnd = ch0.length;
+          const dur = rawEnd - start;
+          if (dur >= minLen) {
+            const clampedEnd = Math.min(rawEnd, start + Math.floor(maxLen));
+            segments.push({
+              offset: start / sr,
+              duration: (clampedEnd - start) / sr
+            });
+          }
+        }
+
+        if (segments.length >= 2) {
+          return segments;
+        }
+
+        const fallbackSlices = [];
+        const totalDur = buffer.duration;
+        if (totalDur > 0.35) {
+          const count = Math.min(8, Math.max(3, Math.floor(totalDur / 0.45)));
+          const sliceDur = Math.min(0.45, Math.max(0.18, totalDur / (count * 1.4)));
+          for (let k = 0; k < count; k++) {
+            const maxOffset = Math.max(0, totalDur - sliceDur);
+            const offset = count === 1 ? 0 : (maxOffset * k) / (count - 1);
+            fallbackSlices.push({ offset, duration: sliceDur });
+          }
+          return fallbackSlices;
+        }
+
+        return [{ offset: 0, duration: totalDur }];
+      }
+
+      async loadKatanaAudio() {
+        if (this.loadingKatana || this.katanaBuffer) {
+          assetReadiness.audioDone = true;
+          checkAllAssetsReady();
+          return;
+        }
+        this.loadingKatana = true;
+        const candidates = [
+          'katana-sword.mp3',
+          'katana-sword.wav',
+          'katana-sword.ogg',
+          'katana-sword'
+        ];
+
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const arrayBuf = await res.arrayBuffer();
+            this.rawKatanaArrayBuffer = arrayBuf;
+            const ctx = this.ensureContext();
+            if (ctx) {
+              const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+              this.katanaBuffer = decoded;
+              this.katanaSlices = this.detectKatanaSlices(decoded);
+            }
+            break;
+          } catch (e) {}
+        }
+
+        this.loadingKatana = false;
+        assetReadiness.audioDone = true;
+        checkAllAssetsReady();
+      }
+
+      playRandomKatanaSlice(combo = 1, pitchBoost = 1) {
+        if (!this.ctx || !this.katanaBuffer) return false;
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        const slices = this.katanaSlices.length > 0
+          ? this.katanaSlices
+          : [{ offset: 0, duration: this.katanaBuffer.duration }];
+
+        let idx = Math.floor(Math.random() * slices.length);
+        if (slices.length > 1 && idx === this.lastSliceIndex) {
+          idx = (idx + 1 + Math.floor(Math.random() * (slices.length - 1))) % slices.length;
+        }
+        this.lastSliceIndex = idx;
+
+        const chosen = slices[idx];
+        const now = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.katanaBuffer;
+
+        const comboPitch = 1 + Math.min(combo, 12) * 0.015;
+        const jitter = 0.94 + Math.random() * 0.14;
+        src.playbackRate.setValueAtTime(
+          Math.max(0.75, Math.min(1.55, comboPitch * pitchBoost * jitter)),
+          now
+        );
+
+        const gain = this.ctx.createGain();
+        const peakGain = 0.72;
+        const dur = Math.max(0.08, chosen.duration);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.015, dur * 0.15));
+        gain.gain.setValueAtTime(peakGain, now + Math.max(0.015, dur * 0.72));
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        src.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(now, Math.max(0, chosen.offset), dur);
+        return true;
+      }
+
       playSwordSlash(combo = 1, pitchBoost = 1) {
-        if (this.muted || !this.ctx) return;
+        if (this.muted) return;
+        this.ensureContext();
+        if (this.playRandomKatanaSlice(combo, pitchBoost)) return;
+        if (!this.ctx) return;
+
         const now = this.ctx.currentTime;
 
         const blade = this.ctx.createOscillator();
@@ -997,6 +1171,10 @@
     }
 
     const sfx = new SoundFX();
+
+    preloadAllImages();
+    sfx.loadKatanaAudio();
+    setTimeout(() => checkAllAssetsReady(true), 6000);
 
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
@@ -1411,7 +1589,6 @@
       return distSq <= (r + 10) ** 2;
     }
 
-    /* Mientras dura Ninja Gourmet no se pierden vidas por caídas */
     function registerMissedIngredient() {
       if (state.gourmetTimer > 0) return false;
 
@@ -1457,7 +1634,6 @@
           const levelFactor = getLevelPointFactor(state.level);
 
           if (ent.type.kind === 'obstacle') {
-            /* Wasabi siempre resta 1 vida y 300 pts (escalados por nivel) sin alterar multiplicadores */
             state.lives = Math.max(0, state.lives - 1);
             const penalty = Math.round(WASABI_PENALTY_POINTS * levelFactor);
             state.score = Math.max(0, state.score - penalty);
@@ -2316,9 +2492,10 @@
       ui.gourmetBanner.classList.toggle('hidden', state.gourmetTimer <= 0);
     }
 
-    function startGame() {
+    async function startGame() {
+      if (!assetReadiness.unlockedStart) return;
       resizeCanvas();
-      sfx.unlock();
+      await sfx.unlock();
       wrapper.classList.remove('screen-shake');
       wrapper.style.transform = 'none';
       state.score = 0;
@@ -2435,8 +2612,8 @@
       ui.startScreen.classList.remove('hidden');
     });
 
-    ui.btnSound.addEventListener('click', () => {
-      sfx.unlock();
+    ui.btnSound.addEventListener('click', async () => {
+      await sfx.unlock();
       sfx.muted = !sfx.muted;
       ui.btnSound.textContent = sfx.muted ? 'OFF' : 'ON';
     });
